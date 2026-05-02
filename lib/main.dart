@@ -254,7 +254,7 @@ class _MyHomePageState extends State<MyHomePage> {
               intentosposibles--;
               intentoshechos++;
 
-              agregaResultados();
+              agregaResultadosLose();
               reiniciarJuego();
             });
           }
@@ -336,6 +336,14 @@ class _MyHomePageState extends State<MyHomePage> {
       return Text(
         historial[index].toString(),
         style: TextStyle(color: resultadoColor),
+      );
+    });
+  }
+
+  void agregaResultadosLose() {
+    setState(() {
+      numerosHistorial.add(
+        Text(numeroescondido.toString(), style: TextStyle(color: resultadoColor)),
       );
     });
   }
